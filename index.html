@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>عيد ميلاد المعلمة وفاء</title>
+<style>
+    body {
+        background: #ffe6f2;
+        font-family: "Cairo", sans-serif;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    h1 {
+        font-size: 60px;
+        color: #d63384;
+        margin-top: 50px;
+    }
+
+    h2 {
+        font-size: 40px;
+        color: #444;
+        margin-top: 20px;
+    }
+
+    .floating {
+        position: fixed;
+        bottom: -50px;
+        font-size: 40px;
+        animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0); opacity: 1; }
+        100% { transform: translateY(-120vh); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎉 عيد ميلاد سعيد معلمتنا الغالية وفاء 🎉</h1>
+<h2>نتمنى لكِ عامًا مليئًا بالنجاح والسعادة</h2>
+<h2>مع خالص المحبة والتقدير</h2>
+<h2>مديرتك: د. ليانا جابر ❤️</h2>
+
+<!-- الموسيقى -->
+<audio id="music" autoplay muted>
+    <source src="https://www.dropbox.com/scl/fi/1q8j8x9qj8q8q8q/happy.mp3?raw=1" type="audio/mpeg">
+</audio>
+
+<script>
+// رفع الصوت بعد ثانية لتجاوز منع التشغيل
+setTimeout(() => {
+    const music = document.getElementById("music");
+    music.muted = false;
+    music.volume = 1.0;
+    music.play();
+}, 1000);
+
+// الرموز المتطايرة
+const emojis = ["🎂", "❤️", "💖", "💗", "😊", "💞", "🎉", "✨"];
+
+function createEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("floating");
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(emoji);
+
+    setTimeout(() => emoji.remove(), 7000);
+}
+
+setInterval(createEmoji, 300);
+</script>
+
+</body>
+</html>
